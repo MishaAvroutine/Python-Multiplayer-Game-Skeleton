@@ -2,7 +2,7 @@ import  math
 import  json
 
 class Position:
-    def __init__(self, x: int, y: int):
+    def __init__(self, x: float, y: float):
         self._x = x
         self._y = y
 
@@ -33,6 +33,16 @@ class Position:
     @property
     def y(self):
         return self._y
+
+    def set_x(self,value: float) -> None:
+        if not isinstance(value,float):
+            raise ValueError("Must be an integer")
+        self._x = value
+
+    def set_y(self,value: float) -> None:
+        if not isinstance(value,float):
+            raise ValueError("Must be an integer")
+        self._y = value
 
     def copy(self) -> "Position":
         """
